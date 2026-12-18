@@ -1,14 +1,14 @@
 # my-portfolio
 
-Freelance web development monorepo for Alejandro López Almeida. Phase 1 is the public portfolio. Later phases add two standalone business demos. Each app keeps its own design system, typography, and components. There is no shared UI package.
+Freelance web development monorepo for Alejandro López Almeida. Phase 1 is the public portfolio. Phase 2 is a standalone dental clinic demo with online booking. A later phase adds the specialty coffee shop. Each app keeps its own design system, typography, and components. There is no shared UI package.
 
 ## Layout
 
-- `apps/portfolio` — portfolio site (Next.js App Router, TypeScript, Tailwind CSS)
-- `apps/local-business-demo` — planned dental clinic site with online booking
+- `apps/portfolio` — portfolio site (Next.js App Router, TypeScript, Tailwind CSS), development port `3000`
+- `apps/local-business-demo` — fictional dental clinic with filterable services and online booking (Next.js App Router, TypeScript, Tailwind CSS), development port `3001`
 - `apps/ecommerce-demo` — planned specialty coffee shop with a filterable catalog, cart, and checkout
 
-The portfolio describes those demos today. Their live links stay empty until the apps exist.
+The portfolio describes those demos. A project card links out only when its public URL is configured.
 
 ## Requirements
 
@@ -22,16 +22,19 @@ Enable it with Corepack if needed: `corepack enable && corepack prepare pnpm@10.
 From the repository root:
 
 - `pnpm install` — install workspace dependencies
-- `pnpm dev` — start the portfolio in development (http://localhost:3000)
+- `pnpm dev` — start every app that defines a dev script. The portfolio listens on http://localhost:3000 and the dental clinic demo on http://localhost:3001
 - `pnpm lint` — lint through Turborepo
 - `pnpm typecheck` — generate Next.js route types, then type-check
 - `pnpm build` — production build through Turborepo
 
-Run the portfolio on its own:
+Run one app:
 
 ```bash
 pnpm --filter portfolio dev
+pnpm --filter local-business-demo dev
 ```
+
+`apps/local-business-demo` uses `next dev -p 3001` so it can run beside the portfolio.
 
 ## Configuration
 
@@ -52,6 +55,18 @@ If a variable is missing, blank, or not an `http`/`https` URL, the matching proj
 
 The contact form validates in the browser (name, business type, WhatsApp or email, and message). It does not post to a server. After a valid submit it shows a confirmation and opens WhatsApp or email with the message already written, using the contact details from `site.ts`.
 
+### Dental clinic demo
+
+`apps/local-business-demo` reads one public environment variable:
+
+- `NEXT_PUBLIC_PORTFOLIO_URL` — portfolio URL. When it is an `http` or `https` URL, the slim demo banner links back to the portfolio. If it is missing, blank, or not an http(s) URL, the banner stays visible and is not a link.
+
+```bash
+cp apps/local-business-demo/.env.example apps/local-business-demo/.env.local
+```
+
+The clinic name, dentists, prices, reviews, address, and phone number are fictional. Booking does not call a server. A confirmed slot is stored in the browser under `localStorage` key `sonrisa-clara-booked-slots`, and that date and time immediately show as unavailable. A few sample holds are also marked unavailable so the calendar is not empty; those samples are not written to storage.
+
 ## Language
 
-Code, file names, commits, and this README are in English. Every string rendered on the portfolio is in Spanish, written for local business owners.
+Code, file names, commits, and this README are in English. Every string rendered on the portfolio is in Spanish, written for local business owners. Every string rendered on the dental clinic demo is in Spanish, written for patients.

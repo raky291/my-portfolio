@@ -68,7 +68,7 @@ export const services = [
 export const projectsIntro =
   "Dos demos para ver el tipo de página que puedo armar. Cada una resuelve un problema concreto de un negocio local.";
 
-export type ProjectPreview = "dental-clinic" | "specialty-cafe";
+export type ProjectPreview = "dental-clinic" | "coffee-roastery";
 
 export const projects: ReadonlyArray<{
   demoKey: DemoKey;
@@ -86,39 +86,39 @@ export const projects: ReadonlyArray<{
     demoKey: "localBusiness",
     preview: "dental-clinic",
     kicker: "Citas en línea",
-    title: "Clínica Dental",
+    title: "Clínica Dental Sonrisa Clara",
     summary:
-      "Sitio web con reservas de citas en línea para un negocio local.",
+      "Página de una clínica en Del Valle, con servicios filtrables, especialistas y cita en línea.",
     problem:
-      "Los pacientes quieren una cita y solo encuentran un teléfono. Si nadie contesta en horario de consulta, se van con otra clínica.",
+      "Quien quiere una cita solo encuentra un teléfono. Si nadie contesta en horario de consulta, se va con otra clínica.",
     features: [
-      "Servicios explicados en lenguaje claro",
-      "Reserva de cita en línea",
-      "WhatsApp y Google Maps",
-      "Horarios y ubicación a la vista, en el celular",
+      "Servicios con precio, duración y filtro por tipo de atención",
+      "Cita en cuatro pasos: servicio, especialista, horario y datos",
+      "Al confirmar, ese horario queda ocupado",
+      "WhatsApp, mapa, reseñas y preguntas frecuentes",
     ],
     stack: "Next.js, TypeScript y Tailwind CSS",
-    pendingNote: "Estoy terminando esta demo. Pronto se podrá abrir y probar.",
-    liveNote: "Ábrela y recórrela como lo haría un paciente.",
+    pendingNote: "Estoy terminando el enlace público. Pronto se podrá abrir y probar.",
+    liveNote: "Ábrela y agenda una cita como lo haría un paciente.",
   },
   {
     demoKey: "ecommerce",
-    preview: "specialty-cafe",
+    preview: "coffee-roastery",
     kicker: "Tienda en línea",
-    title: "Cafetería de especialidad",
+    title: "Tostadora Monte Alba",
     summary:
-      "Tienda en línea con catálogo filtrable, carrito y proceso de compra.",
+      "Tienda de una tostadora en Roma Norte: catálogo filtrable, carrito que se guarda y compra de demostración.",
     problem:
-      "El menú vive en fotos de redes sociales. El cliente no puede armar un pedido con calma ni ver precios claros.",
+      "Vender por mensaje deja al cliente sin comparar orígenes, elegir la molienda o ver cuánto cuesta el envío.",
     features: [
-      "Catálogo con filtros",
-      "Carrito de compra",
-      "Proceso de compra con pasos claros",
-      "Ficha de cada producto, con precio",
+      "Búsqueda, filtro por tueste y orden por precio",
+      "Ficha con molienda y tamaño de bolsa",
+      "El carrito se conserva al recargar la página",
+      "Compra simulada, con envío a domicilio o recoger en tienda",
     ],
     stack: "Next.js, TypeScript y Tailwind CSS",
-    pendingNote: "Estoy terminando esta demo. Pronto se podrá abrir y probar.",
-    liveNote: "Ábrela y recórrela como lo haría un cliente.",
+    pendingNote: "Estoy terminando el enlace público. Pronto se podrá abrir y probar.",
+    liveNote: "Ábrela y arma un pedido como lo haría un cliente.",
   },
 ];
 

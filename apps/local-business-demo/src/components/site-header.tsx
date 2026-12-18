@@ -82,7 +82,7 @@ export function SiteHeader({ banner }: { banner: ReactNode }) {
           <div className="flex shrink-0 items-center gap-2">
             <a
               href="#agendar"
-              className="inline-flex min-h-11 items-center rounded-full bg-coral px-3 text-sm font-semibold text-white hover:bg-coral-deep sm:px-4"
+              className="hidden min-h-11 items-center rounded-full bg-coral px-4 text-sm font-semibold text-white hover:bg-coral-deep sm:inline-flex"
             >
               Agendar cita
             </a>

@@ -5,11 +5,15 @@
  * WhatsApp expects digits only: country code plus the local number, no plus
  * sign and no spaces (Mexico example: 525512345678).
  *
- * Demo URLs are optional. Phase 2 (`apps/local-business-demo`) and Phase 3
- * (`apps/ecommerce-demo`) can be linked here through environment variables
- * without changing component code. A missing or non-http(s) value is treated
- * as "not published yet".
+ * Demo URLs are public. In development, an unset variable falls back to the
+ * local app (`http://localhost:3001` and `http://localhost:3002`) so `pnpm dev`
+ * links the three apps. In production, a missing, blank, or non-http(s) value
+ * stays unpublished and the card shows "Demo en construcción". An invalid
+ * value never falls back to localhost.
  */
+
+const localBusinessDevUrl = "http://localhost:3001";
+const ecommerceDevUrl = "http://localhost:3002";
 
 function readPublicUrl(value: string | undefined): string | null {
   const trimmed = value?.trim();
@@ -29,6 +33,24 @@ function readPublicUrl(value: string | undefined): string | null {
   } catch {
     return null;
   }
+}
+
+function resolvePublicUrl(value: string | undefined, developmentFallback: string): string | null {
+  const configured = readPublicUrl(value);
+
+  if (configured) {
+    return configured;
+  }
+
+  if (value?.trim()) {
+    return null;
+  }
+
+  if (process.env.NODE_ENV === "development") {
+    return readPublicUrl(developmentFallback);
+  }
+
+  return null;
 }
 
 export const siteConfig = {
@@ -54,8 +76,8 @@ export const navigation = [
 ] as const;
 
 export const demoUrls = {
-  localBusiness: readPublicUrl(process.env.NEXT_PUBLIC_LOCAL_BUSINESS_DEMO_URL),
-  ecommerce: readPublicUrl(process.env.NEXT_PUBLIC_ECOMMERCE_DEMO_URL),
+  localBusiness: resolvePublicUrl(process.env.NEXT_PUBLIC_LOCAL_BUSINESS_DEMO_URL, localBusinessDevUrl),
+  ecommerce: resolvePublicUrl(process.env.NEXT_PUBLIC_ECOMMERCE_DEMO_URL, ecommerceDevUrl),
 } as const;
 
 export type DemoKey = keyof typeof demoUrls;

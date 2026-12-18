@@ -1,5 +1,7 @@
 import { shop } from "@/content/shop";
 
+const portfolioDevUrl = "http://localhost:3000";
+
 export function readPublicUrl(value: string | undefined): string | null {
   const trimmed = value?.trim();
 
@@ -20,7 +22,30 @@ export function readPublicUrl(value: string | undefined): string | null {
   }
 }
 
-export const portfolioUrl = readPublicUrl(process.env.NEXT_PUBLIC_PORTFOLIO_URL);
+/**
+ * In development, an unset portfolio URL links the demo banner to the local
+ * portfolio. In production, a missing, blank, or non-http(s) value leaves the
+ * banner visible and unlinked. An invalid value never falls back to localhost.
+ */
+export const portfolioUrl = resolvePortfolioUrl(process.env.NEXT_PUBLIC_PORTFOLIO_URL);
+
+function resolvePortfolioUrl(value: string | undefined): string | null {
+  const configured = readPublicUrl(value);
+
+  if (configured) {
+    return configured;
+  }
+
+  if (value?.trim()) {
+    return null;
+  }
+
+  if (process.env.NODE_ENV === "development") {
+    return readPublicUrl(portfolioDevUrl);
+  }
+
+  return null;
+}
 
 export function whatsappHref(message?: string): string {
   const base = `https://wa.me/${shop.whatsappE164}`;

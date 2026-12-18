@@ -232,10 +232,11 @@ export function BookingForm({
           const complete = index < step;
           const current = index === step;
           return (
-            <li key={item.id}>
+            <li key={item.id} className="min-w-0">
               <button
                 type="button"
                 disabled={index > step}
+                aria-label={item.label}
                 aria-current={current ? "step" : undefined}
                 onClick={() => {
                   if (index < step) {
@@ -243,7 +244,7 @@ export function BookingForm({
                     setStepError(null);
                   }
                 }}
-                className="flex w-full flex-col items-center gap-2 rounded-2xl px-1 py-2 text-center disabled:cursor-default"
+                className="flex w-full min-w-0 flex-col items-center gap-0 rounded-2xl px-1 py-2 text-center disabled:cursor-default sm:gap-2"
               >
                 <span
                   className={cx(
@@ -255,7 +256,12 @@ export function BookingForm({
                 >
                   {index + 1}
                 </span>
-                <span className={cx("text-xs font-semibold", current ? "text-ink" : "text-muted")}>
+                <span
+                  className={cx(
+                    "hidden text-xs leading-tight font-semibold sm:block",
+                    current ? "text-ink" : "text-muted",
+                  )}
+                >
                   {item.label}
                 </span>
               </button>

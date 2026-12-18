@@ -34,13 +34,13 @@ export function SiteHeader({ banner }: { banner: ReactNode }) {
       {banner}
       <header className="on-espresso border-b border-cream/10 bg-espresso text-cream">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <a href="#content" className="flex min-w-0 items-center gap-3" onClick={closeMenu}>
+          <a href="#content" className="flex min-w-0 items-center gap-2.5 sm:gap-3" onClick={closeMenu}>
             <BrandMark className="h-10 w-10 shrink-0" />
             <span className="min-w-0">
-              <span className="block text-[0.62rem] font-semibold tracking-[0.22em] text-amber uppercase">
+              <span className="block text-[0.62rem] font-semibold tracking-[0.18em] text-amber uppercase sm:tracking-[0.22em]">
                 {shop.eyebrow}
               </span>
-              <span className="block truncate font-serif text-xl leading-none text-cream italic">
+              <span className="block truncate font-serif text-lg leading-none text-cream italic sm:text-xl">
                 {shop.shortName}
               </span>
             </span>
@@ -67,7 +67,7 @@ export function SiteHeader({ banner }: { banner: ReactNode }) {
                 openCart();
               }}
               aria-label={`Abrir carrito, ${count} ${count === 1 ? "producto" : "productos"}`}
-              className="relative inline-flex min-h-11 items-center gap-2 bg-cream px-3 text-sm font-semibold text-espresso hover:bg-amber"
+              className="relative inline-flex min-h-11 items-center gap-2 bg-cream px-2.5 text-sm font-semibold text-espresso hover:bg-amber sm:px-3"
             >
               <CartGlyph />
               <span className="hidden sm:inline">Carrito</span>
